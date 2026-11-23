@@ -1,7 +1,16 @@
+<div align="center">
+
 # Household Characteristics, Vehicle Availability, and Travel Behaviour
 
 ### EECS 4412 · Data Mining
+
 Lassonde School of Engineering · York University · Fall 2026
+
+[Phase 1](Phase-1) &nbsp;·&nbsp; [Phase 2](Phase-2) &nbsp;·&nbsp; [Phase 3](Phase-3)
+
+</div>
+
+---
 
 Welcome to our project wiki. We use the **2017 National Household Travel Survey (NHTS)** to investigate household characteristics, vehicle ownership, and daily travel behaviour.
 
@@ -15,21 +24,27 @@ Our analysis follows the project through three phases, from exploring the data t
 | [Phase 2](Phase-2) | Reducing dimensions, predicting vehicle ownership, and grouping households | PCA, decision trees, Categorical Naïve Bayes, and k-means |
 | [Phase 3](Phase-3) | Discovering household associations and ordered travel patterns | FP-Growth and PrefixSpan |
 
+---
+
 ## Results at a Glance
 
 | Analysis | Result |
 |---|---|
-| Dimensionality reduction | Three principal components retained 76.66% of the variance |
-| Vehicle ownership classification | Decision tree test accuracy of 68.28% |
-| Household clustering | Five clusters produced the lowest SSE among the tested values |
-| Household association | 97.11% of households with two or more workers also had two or more drivers |
-| Travel sequences | Non-home-based → non-home-based appeared in 36.25% of analysed person sequences |
+| Dimensionality reduction | Three principal components retained **76.66%** of the variance |
+| Vehicle ownership classification | Decision tree test accuracy of **68.28%** |
+| Household clustering | **Five clusters** produced the lowest SSE among the tested values |
+| Household association | **97.11%** of households with two or more workers also had two or more drivers |
+| Travel sequences | **Non-home-based → non-home-based** appeared in **36.25%** of analysed person sequences |
+
+---
 
 ## Our Team
 
-- Shayan Rabiee
-- Dylan Smith
-- Hanifah Lameed
+- **Shayan Rabiee**
+- **Dylan Smith**
+- **Hanifah Lameed**
+
+---
 
 ## Dataset
 
@@ -37,11 +52,13 @@ We work with three related entities.
 
 | Entity | What one record represents |
 |---|---|
-| Household | One surveyed household |
-| Vehicle | One vehicle associated with a household |
-| Trip | One recorded trip taken by a person |
+| **Household** | One surveyed household |
+| **Vehicle** | One vehicle associated with a household |
+| **Trip** | One recorded trip taken by a person |
 
 `HOUSEID` connects households with vehicle and trip records. Within trip records, `HOUSEID` and `PERSONID` identify a person, while `TDTRPNUM` determines trip order.
+
+---
 
 ## Project Resources
 
@@ -52,5 +69,10 @@ We work with three related entities.
 
 ---
 
-**EECS 4412 · Data Mining**  
+<div align="center">
+
+**EECS 4412 · Data Mining**
+
 Lassonde School of Engineering · York University
+
+</div>
