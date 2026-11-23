@@ -41,7 +41,7 @@ We used **FP-Growth** to identify the five most frequent itemsets containing at 
 | Two or more workers → two or more drivers | 97.11% |
 | One household member → one driver | 91.29% |
 | Two or more drivers → two or more workers | 48.43% |
-| Two or more drivers → two vehicles | 53.70% |
+| Two or more drivers → two vehicles | 53.69% |
 
 The highest-confidence rule showed that **97.11% of households with multiple workers also had multiple drivers**.
 
