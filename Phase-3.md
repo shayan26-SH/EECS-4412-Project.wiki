@@ -12,7 +12,7 @@ Our original questions focused on classification, regression, and clustering.
 
 Association mining extends the household ownership and household profile questions. Sequential mining extends our investigation of travel behaviour by examining ordered trip purposes.
 
-## Task 1 — Association Analysis
+## Method 1 — Association Analysis
 
 ### Research Question
 
@@ -47,7 +47,7 @@ The highest-confidence rule showed that **97.11% of households with multiple wor
 
 We evaluated the two highest-confidence rules using lift, leverage, conviction, cosine, and Jaccard.
 
-## Task 2 — Sequential Analysis
+## Method 2 — Sequential Analysis
 
 ### Research Question
 
