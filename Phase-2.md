@@ -1,10 +1,20 @@
+<div align="center">
+
 # Phase 2 — Classification and Clustering
 
-[Home](Home) · [Phase 1](Phase-1) · [Phase 3](Phase-3)
+### Household Characteristics, Vehicle Availability, and Travel Behaviour
+
+[Home](Home) &nbsp;·&nbsp; [Phase 1](Phase-1) &nbsp;·&nbsp; [Phase 3](Phase-3)
+
+</div>
+
+---
 
 ## Purpose
 
 Phase 2 explored the structure of the data using PCA, predicted household vehicle ownership, and compared supervised classification with household clustering.
+
+---
 
 ## Principal Component Analysis
 
@@ -14,12 +24,14 @@ The six PCA inputs were trip distance, trip duration, traveller age, household s
 
 | Component | Explained variance |
 |---|---:|
-| PC1 | 36.58% |
-| PC2 | 24.85% |
-| PC3 | 15.23% |
-| Total | 76.66% |
+| **PC1** | 36.58% |
+| **PC2** | 24.85% |
+| **PC3** | 15.23% |
+| **Total** | **76.66%** |
 
 PC1 mainly reflected household composition and workforce characteristics. PC2 was dominated by trip distance and duration. PC3 mainly reflected vehicle availability and traveller age.
+
+---
 
 ## Vehicle Ownership Classification
 
@@ -27,10 +39,10 @@ We predicted four household vehicle ownership classes.
 
 | Class | Meaning |
 |---|---|
-| 0 | No vehicles |
-| 1 | One vehicle |
-| 2 | Two vehicles |
-| 3+ | Three or more vehicles |
+| **0** | No vehicles |
+| **1** | One vehicle |
+| **2** | Two vehicles |
+| **3+** | Three or more vehicles |
 
 The seven predictors were household size, driver count, worker count, income category, homeownership, number of young children, and urban classification.
 
@@ -38,10 +50,12 @@ After cleaning, **125,298 households** remained. We used a stratified 80/20 trai
 
 | Final model | Held-out test accuracy |
 |---|---:|
-| Decision tree | 68.28% |
-| Categorical Naïve Bayes | 67.28% |
+| **Decision tree** | **68.28%** |
+| **Categorical Naïve Bayes** | **67.28%** |
 
 The decision tree used a maximum depth of 10. Categorical Naïve Bayes used `alpha = 0.1`. Both models were evaluated on the same **25,060 test households**, with confusion matrices and one-vs-rest ROC curves.
+
+---
 
 ## Household Clustering
 
@@ -51,7 +65,7 @@ We applied k-means using the same seven household predictors. Numeric predictors
 |---:|---:|
 | 3 | 413,388.26 |
 | 4 | 360,377.71 |
-| 5 | 323,705.25 |
+| **5** | **323,705.25** |
 
 Five clusters produced the lowest observed SSE. Increasing the number of clusters generally reduces SSE, so cluster interpretation remains important when assessing the usefulness of the grouping.
 
@@ -61,9 +75,11 @@ For a separate predictive comparison, clusters were mapped to their most frequen
 |---|---:|
 | Three clusters | 51.50% |
 | Four clusters | 55.62% |
-| Five clusters | 61.46% |
+| **Five clusters** | **61.46%** |
 
 Both final classifiers achieved higher vehicle ownership prediction accuracy than the strongest clustering run.
+
+---
 
 ## Progress on Research Objectives
 
@@ -77,4 +93,12 @@ The transportation-mode and regression questions remained areas for further mode
 
 ---
 
-[← Phase 1](Phase-1) · [Continue to Phase 3 →](Phase-3)
+<div align="center">
+
+[← Phase 1](Phase-1) &nbsp;·&nbsp; [Continue to Phase 3 →](Phase-3)
+
+**EECS 4412 · Data Mining**
+
+Lassonde School of Engineering · York University
+
+</div>
