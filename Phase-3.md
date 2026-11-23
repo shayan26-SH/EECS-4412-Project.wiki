@@ -1,16 +1,28 @@
+<div align="center">
+
 # Phase 3 — Association and Sequential Mining
 
-[Home](Home) · [Phase 1](Phase-1) · [Phase 2](Phase-2)
+### Household Characteristics, Vehicle Availability, and Travel Behaviour
+
+[Home](Home) &nbsp;·&nbsp; [Phase 1](Phase-1) &nbsp;·&nbsp; [Phase 2](Phase-2)
+
+</div>
+
+---
 
 ## Purpose
 
 Phase 3 extends the project by examining household characteristics that occur together and trip-purpose patterns that occur in order during a person’s travel day.
+
+---
 
 ## Connection to Our Original Questions
 
 Our original questions focused on classification, regression, and clustering.
 
 Association mining extends the household ownership and household profile questions. Sequential mining extends our investigation of travel behaviour by examining ordered trip purposes.
+
+---
 
 ## Method 1 — Association Analysis
 
@@ -28,7 +40,7 @@ We used **FP-Growth** to identify the five most frequent itemsets containing at 
 
 | Itemset | Household count | Support |
 |---|---:|---:|
-| Two or more drivers and urban-area classification | 48,165 | 38.43% |
+| **Two or more drivers and urban-area classification** | **48,165** | **38.43%** |
 | Two or more drivers and two household members | 45,905 | 36.63% |
 | Two or more drivers and two vehicles | 40,248 | 32.12% |
 | One driver and one household member | 36,564 | 29.18% |
@@ -38,7 +50,7 @@ We used **FP-Growth** to identify the five most frequent itemsets containing at 
 
 | Rule | Confidence |
 |---|---:|
-| Two or more workers → two or more drivers | 97.11% |
+| **Two or more workers → two or more drivers** | **97.11%** |
 | One household member → one driver | 91.29% |
 | Two or more drivers → two or more workers | 48.43% |
 | Two or more drivers → two vehicles | 53.69% |
@@ -46,6 +58,8 @@ We used **FP-Growth** to identify the five most frequent itemsets containing at 
 The highest-confidence rule showed that **97.11% of households with multiple workers also had multiple drivers**.
 
 We evaluated the two highest-confidence rules using lift, leverage, conviction, cosine, and Jaccard.
+
+---
 
 ## Method 2 — Sequential Analysis
 
@@ -65,14 +79,14 @@ Patterns preserve order and allow intervening trips. Each person contributes at 
 
 | Pattern | Person count | Support |
 |---|---:|---:|
-| Non-home-based → non-home-based | 79,443 | 36.25% |
+| **Non-home-based → non-home-based** | **79,443** | **36.25%** |
 | Non-home-based → home-based shopping | 68,670 | 31.33% |
 
 ### Sequential Rules
 
 | Rule | Confidence |
 |---|---:|
-| Non-home-based → later non-home-based | 61.92% |
+| **Non-home-based → later non-home-based** | **61.92%** |
 | Non-home-based → later home-based shopping | 53.52% |
 
 Both rules use an antecedent present in **128,307 person sequences**.
@@ -80,6 +94,8 @@ Both rules use an antecedent present in **128,307 person sequences**.
 The first rule means that 61.92% of people whose sequences contained a non-home-based trip recorded another non-home-based trip later in the day.
 
 Home-based shopping includes travel between home and shopping activities in either direction. The category alone does not identify shopping as the destination.
+
+---
 
 ## Interpretation and Scope
 
@@ -91,4 +107,12 @@ The final objectives review brings together the original questions, the revised 
 
 ---
 
-[← Phase 2](Phase-2) · [Return to Home](Home)
+<div align="center">
+
+[← Phase 2](Phase-2) &nbsp;·&nbsp; [Return to Home](Home)
+
+**EECS 4412 · Data Mining**
+
+Lassonde School of Engineering · York University
+
+</div>
