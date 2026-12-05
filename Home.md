@@ -64,7 +64,6 @@ We work with three related entities.
 
 - [Source code and data](https://github.com/shayan26-SH/EECS-4412-Project)
 - [Repository README](https://github.com/shayan26-SH/EECS-4412-Project/blob/main/README.md)
-- [NHTS website](https://nhts.ornl.gov/)
 - [2017 NHTS codebook](https://nhts.ornl.gov/media/2017/doc/codebook_v1.2.pdf)
 
 ---
