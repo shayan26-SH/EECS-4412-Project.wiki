@@ -109,7 +109,7 @@ The final objectives review brings together the original questions, the revised 
 
 <div align="center">
 
-[← Phase 2](Phase-2) &nbsp;·&nbsp; [Return to Home](Home)
+[← Phase 2](Phase-2) &nbsp;·&nbsp; [Project Workflow](Project-Workflow-—-From-Data-to-Findings) &nbsp;·&nbsp; [Return to Home](Home)
 
 **EECS 4412 · Data Mining**
 
