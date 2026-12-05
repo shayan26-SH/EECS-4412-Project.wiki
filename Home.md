@@ -6,7 +6,7 @@
 
 Lassonde School of Engineering · York University · Fall 2026
 
-[Phase 1](Phase-1) &nbsp;·&nbsp; [Phase 2](Phase-2) &nbsp;·&nbsp; [Phase 3](Phase-3) &nbsp;·&nbsp; [Project Workflow](Project-Workflow-—-From-Data-to-Findings)
+[Home](Home) &nbsp;·&nbsp; [Phase 1](Phase-1) &nbsp;·&nbsp; [Phase 2](Phase-2) &nbsp;·&nbsp; [Phase 3](Phase-3) &nbsp;·&nbsp; [Project Workflow](Project-Workflow-—-From-Data-to-Findings)
 
 </div>
 
