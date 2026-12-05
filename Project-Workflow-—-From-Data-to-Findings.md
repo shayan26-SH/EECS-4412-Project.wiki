@@ -1,61 +1,99 @@
-## Project Workflow
-
 ```mermaid
 flowchart TD
-    A["2017 National Household Travel Survey"] --> B["Household records"]
-    A --> C["Vehicle records"]
-    A --> D["Trip records"]
+    classDef default fill:#e8edf3,color:#172033,stroke:#526176,stroke-width:2px
+    classDef data fill:#dbeafe,color:#172554,stroke:#2563eb,stroke-width:2px
+    classDef phase fill:#dcfce7,color:#14532d,stroke:#15803d,stroke-width:2px
+    classDef result fill:#fef3c7,color:#78350f,stroke:#b45309,stroke-width:2px
 
-    B --> E["Phase 1 — Data exploration"]
+    A["2017 National Household Travel Survey"]:::data
+    A --> B["Household records"]:::data
+    A --> C["Vehicle records"]:::data
+    A --> D["Trip records"]:::data
+
+    subgraph P1["Phase 1 — Explore"]
+        direction TB
+        E["Define research questions"]:::phase
+        F["Clean data and inspect attributes"]
+        G["Descriptive statistics"]
+        H["Five visualizations"]
+        E --> F
+        F --> G
+        F --> H
+    end
+
+    B --> E
     C --> E
     D --> E
 
-    E --> F["Define research questions"]
-    E --> G["Clean data and inspect attributes"]
-    G --> H["Descriptive statistics and five visualizations"]
+    subgraph P2["Phase 2 — Model"]
+        direction TB
+        P2Start["Prepare data for each analysis"]:::phase
 
-    F --> I["Phase 2 — Classification and clustering"]
-    H --> I
+        I["PCA — Joined trip and household data"]
+        J["Standardize six numeric variables"]
+        K["Retain three components"]
+        L["76.66% variance explained"]:::result
+        P2Start --> I
+        I --> J --> K --> L
 
-    I --> J["PCA — Joined trip and household data"]
-    I --> K["Classification — Household vehicle ownership"]
-    I --> L["Clustering — Household profiles"]
+        M["Classification — Household records"]
+        N["Four ownership classes — 0, 1, 2, 3+"]
+        O["Stratified 80/20 split — 25,060 test households"]
+        P["Five-fold cross-validation on training data"]
+        Q["Fit final decision tree and Categorical Naive Bayes"]
+        R["Test accuracy — 68.28% and 67.28%"]:::result
+        P2Start --> M
+        M --> N --> O --> P --> Q --> R
 
-    J --> M["Standardize six numeric variables"]
-    M --> N["Retain three principal components"]
-    N --> O["76.66% explained variance"]
+        S["Clustering — Household records"]
+        S1["Scale numeric and encode nominal predictors"]
+        T["K-means with k = 3, 4, 5"]
+        U["Compare SSE and inspect profiles"]
+        V["Separate test evaluation — 61.46% mapped accuracy for k = 5"]:::result
+        P2Start --> S
+        S --> S1 --> T --> U --> V
 
-    K --> P["Clean records and create four ownership classes"]
-    P --> Q["Stratified 80/20 training and test split"]
-    Q --> R["Five-fold cross-validation on training data"]
-    R --> S["Train final decision tree and Categorical Naive Bayes"]
-    S --> T["Evaluate on held-out test households"]
-    T --> U["Accuracy, confusion matrices and ROC curves"]
+        P2End["Compare findings and review objectives"]:::phase
+        L --> P2End
+        R --> P2End
+        V --> P2End
+    end
 
-    L --> V["Standardize numeric and encode nominal predictors"]
-    V --> W["Run k-means with 3, 4 and 5 clusters"]
-    W --> X["Compare SSE and inspect cluster profiles"]
-    X --> Y["Compare training-fitted clustering with classifiers on test data"]
+    G --> P2Start
+    H --> P2Start
 
-    O --> Z["Phase 3 — Association and sequential mining"]
-    U --> Z
-    Y --> Z
+    subgraph P3["Phase 3 — Mine patterns"]
+        direction TB
+        P3Start["Define association and sequential questions"]:::phase
 
-    Z --> AA["Association — Household transactions"]
-    AA --> AB["Clean and categorize household attributes"]
-    AB --> AC["FP-Growth — Five frequent itemsets"]
-    AC --> AD["Support and four selected association rules"]
-    AD --> AE["Confidence and five interest measures"]
+        W["Association — Household transactions"]
+        W1["Clean and categorize attributes"]
+        X["FP-Growth"]
+        Y["Five frequent itemsets and their support"]
+        Z["Four rules and five measures for each top-confidence rule"]:::result
+        P3Start --> W
+        W --> W1 --> X --> Y --> Z
 
-    Z --> AF["Sequential — Person travel-day sequences"]
-    AF --> AG["Clean trip purposes and validate trip positions"]
-    AG --> AH["Group by HOUSEID and PERSONID"]
-    AH --> AI["Order trips by TDTRPNUM"]
-    AI --> AJ["PrefixSpan — Two frequent ordered patterns"]
-    AJ --> AK["Pattern support and two sequential rules"]
+        AA["Sequential — Person travel days"]
+        AA1["Clean trip purposes and validate trip positions"]
+        AB["Group by HOUSEID and PERSONID"]
+        AC["Order by TDTRPNUM"]
+        AD["PrefixSpan"]
+        AE["Two frequent patterns and two sequential rules"]:::result
+        P3Start --> AA
+        AA --> AA1 --> AB --> AC --> AD --> AE
+    end
 
-    AE --> AL["Review all research questions and hypotheses"]
-    AK --> AL
-    AL --> AM["Report supported, contradicted and untested findings"]
-    AM --> AN["Final reports, code, data and project documentation"]
+    P2End --> P3Start
+
+    Z --> AF["Review all questions and hypotheses"]:::phase
+    AE --> AF
+    AF --> AG["Supported, contradicted and untested findings"]
+    AG --> AH["Final report, code and data"]:::result
+
+    style P1 fill:#f1f5f9,color:#172033,stroke:#64748b,stroke-width:2px
+    style P2 fill:#f1f5f9,color:#172033,stroke:#64748b,stroke-width:2px
+    style P3 fill:#f1f5f9,color:#172033,stroke:#64748b,stroke-width:2px
+
+    linkStyle default stroke:#64748b,stroke-width:2px
 ```
