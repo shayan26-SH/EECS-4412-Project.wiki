@@ -20,16 +20,16 @@ Phase 2 explored the structure of the data using PCA, predicted household vehicl
 
 We joined trip records with selected household attributes using `HOUSEID`.
 
-The six PCA inputs were trip distance, trip duration, traveller age, household size, household vehicle count, and worker count. After cleaning and standardization, **920,406 observations** remained.
+The seven PCA inputs were trip distance, trip duration, traveller age, household size, household vehicle count, worker count, and driver count. After cleaning and standardization, **920,406 observations** remained. Note: corrected Dec 7, 2026 — originally six inputs; re-run with seven after Phase 2 feedback, adding driver count (DRVRCNT).
 
 | Component | Explained variance |
 |---|---:|
-| **PC1** | 36.58% |
-| **PC2** | 24.85% |
-| **PC3** | 15.23% |
-| **Total** | **76.66%** |
+| **PC1** | 39.62% |
+| **PC2** | 21.30% |
+| **PC3** | 14.98% |
+| **Total** | **75.9%** |
 
-PC1 mainly reflected household composition and workforce characteristics. PC2 was dominated by trip distance and duration. PC3 mainly reflected vehicle availability and traveller age.
+PC1 mainly reflected household composition and workforce characteristics, with driver count loading most strongly. PC2 was dominated by trip distance and duration. PC3 mainly reflected vehicle availability and traveller age.
 
 ---
 
