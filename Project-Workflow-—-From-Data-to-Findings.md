@@ -30,9 +30,9 @@ flowchart TD
         P2Start["Prepare data for each analysis"]:::phase
 
         I["PCA — Joined trip and household data"]
-        J["Standardize six numeric variables"]
+        J["Standardize seven numeric variables"]
         K["Retain three components"]
-        L["76.66% variance explained"]:::result
+        L["75.9% variance explained"]:::result
         P2Start --> I
         I --> J --> K --> L
 
